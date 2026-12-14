@@ -8,8 +8,8 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://github.com/EliMutchnik/devops-experts.git
-    path: argocd/ex2/mychart
+    repoURL: https://github.com/TomerL-coder/devops-lesson8-argocd.git
+    path: ex2/mychart
     targetRevision: HEAD
     helm:
       valueFiles:
