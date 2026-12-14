@@ -8,8 +8,8 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://github.com/EliMutchnik/devops-experts.git
-    path: argocd/ex1
+    repoURL: https://github.com/TomerL-coder/devops-lesson8-argocd.git
+    path: ex1
     targetRevision: HEAD
   destination:
     server: https://kubernetes.default.svc
