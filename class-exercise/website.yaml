@@ -1,0 +1,55 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: my-website-config
+  namespace: student-apps
+data:
+  index.html: |
+    <!DOCTYPE html>
+    <html>
+    <head><title>GitOps Demo</title></head>
+    <body style="background-color: #2d3436; color: white; text-align: center; padding-top: 50px;">
+      <h1>Hello Class 1125!</h1>
+      <p>Deployed via ArgoCD</p>
+    </body>
+    </html>
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: my-website
+  namespace: student-apps
+spec:
+  selector:
+    app: my-website          # sends traffic to Pods with this label
+  ports:
+    - port: 80               # the Service's port
+      targetPort: 80         # the container's port
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: my-website
+  namespace: student-apps
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: my-website        # must match the template label below
+  template:
+    metadata:
+      labels:
+        app: my-website
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:stable-alpine
+          ports:
+            - containerPort: 80
+          volumeMounts:
+            - name: html                          # which volume
+              mountPath: /usr/share/nginx/html    # where nginx serves from
+      volumes:
+        - name: html                              # same name as above
+          configMap:
+            name: my-website-config               # where the data comes from
